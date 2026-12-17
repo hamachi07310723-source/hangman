@@ -112,7 +112,7 @@ print(*brank, sep = " ")
 while [x for x in brank if x != " "] != [x for x in letters if x != " "]:
     while True:
         letter = input("アルファベットを1つ入力してください")
-        if letter.isalpha and letter.isascii and len(letter) == 1 and letter not in choiced:
+        if letter.isalpha() and letter.isascii() and len(letter) == 1 and letter not in choiced:
             choiced.append(letter) #すでに選んだやつだとやり直させてあげる優しさ
             for i in range(number):    
                 if letter.lower() == letters[i].lower(): #入力がi番めと同じなら〜
