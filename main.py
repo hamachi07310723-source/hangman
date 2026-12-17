@@ -65,6 +65,20 @@ def count6():
     print(" |")
     print("／＼")
 
+    print("あなたは首を絞められて踠く")
+    exit()
+
+class counts:
+    def __init__(self, *funcs):
+        self.funcs = iter(funcs)
+
+    def __call__(self, *args, **kwargs):
+        func = next(self.funcs, None)
+        if func is not None:
+            return func(*args, **kwargs)
+
+# 関数をグループにまとめる
+count = counts(count1, count2, count3, count4, count5, count6)
 
 
 
@@ -98,26 +112,24 @@ while True:
             brank2[i] = "_"
         break
 
-while True:
-    print(*brank, sep = " ")
-    letter = input("アルファベットを1つ入力してください")
-    if letter.isalpha and letter.isascii and len(letter) == 1:
-        for i in range(number):    
-            if letter.lower() == letters[i].lower():
-                brank[i] = letters[i]
+print(*brank, sep = " ")
+
+while [x for x in brank if x != " "] != [x for x in letters if x != " "]:
+    while True:
+        letter = input("アルファベットを1つ入力してください")
+        if letter.isalpha and letter.isascii and len(letter) == 1:
+            for i in range(number):    
+                if letter.lower() == letters[i].lower(): #入力がi番めと同じなら〜
+                    brank[i] = letters[i]                #i番めを埋める
+            if brank == brank2:         #回答欄が更新されなかったとき→外したとき
+                count()
+            else:                       #回答欄が更新されたとき、コピーも更新する
                 print(*brank, sep = " ")
+                brank2[:] = brank
 
+            break   
 
-        break
-
-if brank == brank2:
-    count1()
-
-#入力文字数のカウント
-#入力文字がアルファベットか判定
-#大文字に揃える
-
-
+print("出題者は首を絞められ踠く")
 
 #お題決定
 #while リストが正解と一致するまで
