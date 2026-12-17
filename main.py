@@ -1,10 +1,3 @@
-#文字列を１文字ずつ区切ってリスト化する
-#文字数だけアンダーバーを書く
-#当てる人がinputでアルファベットを入力する
-#同じ文字のところを公開する
-#→一つもなければカウントを進める
-
-#絵を進ませる課題
 def count1():
     print("外れたのでカウントを進める")
     print("　＿＿＿＿")
@@ -65,6 +58,7 @@ def count6():
     print(" |")
     print("／＼")
 
+    print("正解は"+word +"でした")
     print("あなたは首を絞められて踠く")
     exit()
 
@@ -97,9 +91,10 @@ print("敗者はその着けている首輪が締まる。")
 input("next>>")
 brank =  [" ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " "]
 brank2 = [" ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " "]
+choiced = []
 while True:
     print("英単語を入力してください")
-    word = input("但し20字以下とする")
+    word = input("但し20字以下とする").replace(" ", "")
     number = len(word)
     if word.isalpha() and word.isascii() and number <= 20:
         number = len(word)
@@ -117,7 +112,8 @@ print(*brank, sep = " ")
 while [x for x in brank if x != " "] != [x for x in letters if x != " "]:
     while True:
         letter = input("アルファベットを1つ入力してください")
-        if letter.isalpha and letter.isascii and len(letter) == 1:
+        if letter.isalpha and letter.isascii and len(letter) == 1 and letter not in choiced:
+            choiced.append(letter) #すでに選んだやつだとやり直させてあげる優しさ
             for i in range(number):    
                 if letter.lower() == letters[i].lower(): #入力がi番めと同じなら〜
                     brank[i] = letters[i]                #i番めを埋める
@@ -129,11 +125,5 @@ while [x for x in brank if x != " "] != [x for x in letters if x != " "]:
 
             break   
 
-print("出題者は首を絞められ踠く")
 
-#お題決定
-#while リストが正解と一致するまで
-#アルファベット入力
-#リストを更新
-#正解か判定
-#間違ったらカウントを進める
+print("出題者は首を絞められ踠く")
