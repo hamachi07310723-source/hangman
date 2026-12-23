@@ -62,19 +62,14 @@ def count6():
     print("あなたは首を絞められて踠く")
     exit()
 
-class counts:
-    def __init__(self, *funcs):
-        self.funcs = iter(funcs)
-
-    def __call__(self, *args, **kwargs):
-        func = next(self.funcs, None)
-        if func is not None:
-            return func(*args, **kwargs)
-
-# 関数をグループにまとめる
-count = counts(count1, count2, count3, count4, count5, count6)
-
-
+counts = {
+    1 : count1,
+    2 : count2,
+    3 : count3,
+    4 : count4,
+    5 : count5,
+    6 : count6,
+    }
 
 
 print("これよりゲームを始める")
@@ -99,7 +94,7 @@ while True:
     if word.isalpha() and word.isascii() and number <= 20:
         number = len(word)
         letters = list(word)
-        for i in range(20):
+        for i in range(20):                #入力が見えないように20回改行
             print(" ")
         print("文字列が決定されました")
         for i in range(number):
@@ -107,18 +102,22 @@ while True:
             brank2[i] = "_"
         break
 
+n = 0
+
 print(*brank, sep = " ")
 
 while [x for x in brank if x != " "] != [x for x in letters if x != " "]:
     while True:
         letter = input("アルファベットを1つ入力してください")
         if letter.isalpha() and letter.isascii() and len(letter) == 1 and letter not in choiced:
-            choiced.append(letter) #すでに選んだやつだとやり直させてあげる優しさ
-            for i in range(number):    
+            choiced.append(letter) #すでに選んだやつはノーカウント
+            for i in range(number):                      #文字数の数だけ頭から判定
                 if letter.lower() == letters[i].lower(): #入力がi番めと同じなら〜
                     brank[i] = letters[i]                #i番めを埋める
             if brank == brank2:         #回答欄が更新されなかったとき→外したとき
-                count()
+                n = n + 1               #カウントを増やす
+                counts[n]()             #カウントに対応した関数を辞書から呼び出す
+
             else:                       #回答欄が更新されたとき、コピーも更新する
                 print(*brank, sep = " ")
                 brank2[:] = brank
