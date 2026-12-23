@@ -83,8 +83,8 @@ print("6回情報を公開できなければ敗北する。")
 input("next>>")
 print("敗者はその着けている首輪が締まる。")
 input("next>>")
-brank =  [" ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " "]
-brank2 = [" ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " "]
+blank =  [" ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " "]
+blank2 = [" ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " ", " "," ", " "]
 choiced = []
 while True:
     print("英単語を入力してください")
@@ -97,29 +97,29 @@ while True:
             print(" ")
         print("文字列が決定されました")
         for i in range(number):
-            brank[i] = "_"
-            brank2[i] = "_"
+            blank[i] = "_"
+            blank2[i] = "_"
         break
 
 n = 0                                  #カウント用の数字を設定
 
-print(*brank, sep = " ")
+print(*blank, sep = " ")
 
-while [x for x in brank if x != " "] != [x for x in letters if x != " "]:
+while [x for x in blank if x != " "] != [x for x in letters if x != " "]:
     while True:
         letter = input("アルファベットを1つ入力してください")
         if letter.isalpha() and letter.isascii() and len(letter) == 1 and letter not in choiced:
             choiced.append(letter) #すでに選んだやつはノーカウント
             for i in range(number):                      #文字数の数だけ頭から判定
                 if letter.lower() == letters[i].lower(): #入力がi番めと同じなら〜
-                    brank[i] = letters[i]                #i番めを埋める
-            if brank == brank2:         #回答欄が更新されなかったとき→外したとき
+                    blank[i] = letters[i]                #i番めを埋める
+            if blank == blank2:         #回答欄が更新されなかったとき→外したとき
                 n = n + 1               #カウントを増やす
                 counts[n]()             #カウントに対応した関数を辞書から呼び出す
 
             else:                       #回答欄が更新されたとき、コピーも更新する
-                print(*brank, sep = " ")
-                brank2[:] = brank
+                print(*blank, sep = " ")
+                blank2[:] = blank
 
             break   
 
