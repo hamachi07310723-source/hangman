@@ -44,7 +44,7 @@ def count5():
     print(" |/　　　|")
     print(" |　　　\○ /")
     print(" |　　　 ⬜︎")
-    print(" |     /")
+    print(" |      /")
     print(" |")
     print("／＼")
 
@@ -52,9 +52,9 @@ def count6():
     print("外れたのでカウントを進める")
     print("　＿＿＿＿")
     print(" |/　　　|")
-    print(" |　　　\● /")
-    print(" |　　　 ⬜︎")
-    print(" |     /  \\ ")
+    print(" |　　　 ● ")
+    print(" |　 　/⬜︎\\")
+    print(" |      || ")
     print(" |")
     print("／＼")
 
@@ -70,7 +70,6 @@ counts = {
     5 : count5,
     6 : count6,
     }
-
 
 print("これよりゲームを始める")
 input("next>>")
@@ -102,7 +101,7 @@ while True:
             brank2[i] = "_"
         break
 
-n = 0
+n = 0                                  #カウント用の数字を設定
 
 print(*brank, sep = " ")
 
